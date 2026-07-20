@@ -6,28 +6,54 @@ function App() {
   const [fisiereSelectate, setFisiereSelectate] = useState<File[]>([]);
   const [galerie, setGalerie] = useState<any[]>([]);
   const [seIncarca, setSeIncarca] = useState(false);
+  const [incarcareEveniment, setIncarcareEveniment] = useState(true);
 
-  // Stare nouă pentru imaginea mărită
+  // Stare pentru imaginea mărită
   const [mediaSelectat, setMediaSelectat] = useState<any | null>(null);
 
-  const [idEveniment, setIdEveniment] = useState<string | null>(null);
-  const [numeEveniment, setNumeEveniment] = useState<string | null>(null);
-  const [dataEveniment, setDataEveniment] = useState<string | null>(null);
+  // Datele evenimentului venite din baza de date
+  const [eveniment, setEveniment] = useState<any | null>(null);
+  const [eroare, setEroare] = useState<string | null>(null);
 
   useEffect(() => {
     const parametriUrl = new URLSearchParams(window.location.search);
     const id = parametriUrl.get('id');
-    setIdEveniment(id);
-    setNumeEveniment(parametriUrl.get('nume'));
-    setDataEveniment(parametriUrl.get('data'));
 
-    if (id) {
-      incarcaGaleria(id);
+    if (!id) {
+      setEroare("Se pare că lipsește codul evenimentului.");
+      setIncarcareEveniment(false);
+      return;
     }
+
+    // Preluăm datele profi direct din tabelul Supabase
+    const preiaDetaliiEveniment = async () => {
+      try {
+        const { data, error } = await supabase
+          .from('evenimente')
+          .select('*')
+          .eq('slug', id)
+          .single();
+
+        if (error || !data) {
+          setEroare("Evenimentul nu a fost găsit. Verificați link-ul.");
+        } else {
+          setEveniment(data);
+          // Încărcăm galeria folosind folderul specific salvat în baza de date
+          incarcaGaleria(data.folder_bucket);
+        }
+      } catch (err) {
+        setEroare("Eroare la conectarea cu baza de date.");
+      } finally {
+        setIncarcareEveniment(false);
+      }
+    };
+
+    preiaDetaliiEveniment();
   }, []);
 
-  const incarcaGaleria = async (idEv: string) => {
-    const { data, error } = await supabase.storage.from('amintiri').list(idEv);
+  const incarcaGaleria = async (folderBucket: string) => {
+    // Folosește bucket-ul tău existent 'amintiri', dar intră în folderul specific
+    const { data, error } = await supabase.storage.from('amintiri').list(folderBucket);
 
     if (error) {
       console.error('Eroare la încărcarea galeriei:', error);
@@ -38,7 +64,7 @@ function App() {
       const fisiereCuUrl = data.map((fisier: any) => {
         const { data: urlData } = supabase.storage
           .from('amintiri')
-          .getPublicUrl(`${idEv}/${fisier.name}`);
+          .getPublicUrl(`${folderBucket}/${fisier.name}`);
         return {
           nume: fisier.name,
           url: urlData.publicUrl,
@@ -66,7 +92,7 @@ function App() {
       return;
     }
 
-    if (!idEveniment) return;
+    if (!eveniment) return;
 
     setSeIncarca(true);
 
@@ -76,9 +102,10 @@ function App() {
         .toString(36)
         .substring(2, 9)}-${fisier.name}`;
 
+      // Salvează fișierele direct în folderul definit în baza de date
       const { error } = await supabase.storage
         .from('amintiri')
-        .upload(`${idEveniment}/${numeUnic}`, fisier);
+        .upload(`${eveniment.folder_bucket}/${numeUnic}`, fisier);
 
       if (error) {
         alert(
@@ -92,10 +119,16 @@ function App() {
     alert('Amintirile tale au fost încărcate cu succes! ✨');
     setFisiereSelectate([]);
     setSeIncarca(false);
-    incarcaGaleria(idEveniment);
+    incarcaGaleria(eveniment.folder_bucket);
   };
 
-  if (!idEveniment) {
+  // Ecran de încărcare inițială
+  if (incarcareEveniment) {
+    return <div style={{ textAlign: 'center', marginTop: '100px', fontFamily: 'sans-serif', color: '#666' }}>Se încarcă magia... ✨</div>;
+  }
+
+  // Ecran de eroare (dacă lipsește id-ul sau nu există în baza de date)
+  if (eroare) {
     return (
       <div className="container-aplicatie">
         <div className="decoratiuni-fundal">
@@ -109,7 +142,7 @@ function App() {
         <div className="continut-principal">
           <header className="antet">
             <h1>Captured</h1>
-            <p>Se pare că lipsește codul evenimentului.</p>
+            <p>{eroare}</p>
           </header>
           <p style={{ textAlign: 'center', lineHeight: '1.6' }}>
             Te rugăm să scanezi codul QR de pe masă sau să folosești link-ul
@@ -123,6 +156,7 @@ function App() {
     );
   }
 
+  // Ecranul principal, activ DOAR dacă evenimentul a fost găsit cu succes
   return (
     <div className="container-aplicatie">
       <div className="decoratiuni-fundal">
@@ -139,17 +173,14 @@ function App() {
           <h1>Captured</h1>
           <p className="mesaj-bun-venit">
             Fii fotograful nostru secret! Surprinde magia și lasă-ne amintiri de
-            neuitat de la nunta noastră.
+            neuitat de la evenimentul nostru.
           </p>
 
-          {numeEveniment && (
-            <div className="detalii-mirilor">
-              <h2 className="nume-evidentiat">{numeEveniment}</h2>
-              {dataEveniment && (
-                <p className="data-eveniment">{dataEveniment}</p>
-              )}
-            </div>
-          )}
+          <div className="detalii-mirilor">
+            {/* Se încarcă dinamic numele din baza de date */}
+            <h2 className="nume-evidentiat">{eveniment.nume}</h2>
+            <p className="data-eveniment">15 August 2026</p> 
+          </div>
         </header>
 
         <main>
@@ -201,7 +232,7 @@ function App() {
                     <div
                       key={index}
                       className="element-galerie"
-                      onClick={() => setMediaSelectat(item)} // Deschide modalul la click
+                      onClick={() => setMediaSelectat(item)}
                       style={{ cursor: 'pointer' }}
                     >
                       {item.tip === 'video' ? (
