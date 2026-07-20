@@ -179,7 +179,7 @@ function App() {
           <div className="detalii-mirilor">
             {/* Se încarcă dinamic numele din baza de date */}
             <h2 className="nume-evidentiat">{eveniment.nume}</h2>
-            <p className="data-eveniment">15 August 2026</p> 
+            <p className="data-eveniment">{eveniment.data}</p>
           </div>
         </header>
 
