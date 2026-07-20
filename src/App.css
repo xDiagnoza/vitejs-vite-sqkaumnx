@@ -1,0 +1,412 @@
+/* Importăm fonturile */
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap');
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #fdfbf7;
+  font-family: 'Lato', sans-serif;
+  color: #4a4036;
+}
+
+.container-aplicatie {
+  min-height: 100vh;
+  width: 100vw;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  overflow: hidden; /* Ascunde florile când ies de pe ecran */
+}
+
+/* ========================================= */
+/* --- Animații pentru fundal (Flori/Stele) --- */
+/* ========================================= */
+.decoratiuni-fundal {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.element {
+  position: absolute;
+  bottom: -100px;
+  display: inline-block;
+  animation: plutire linear infinite;
+  opacity: 0.7;
+}
+
+/* Poziționare și viteză individuală pentru fiecare element */
+.e1 {
+  left: 10%;
+  animation-duration: 12s;
+  animation-delay: 0s;
+  font-size: 1.2rem;
+}
+.e2 {
+  left: 25%;
+  animation-duration: 15s;
+  animation-delay: 2s;
+  font-size: 1.8rem;
+}
+.e3 {
+  left: 50%;
+  animation-duration: 18s;
+  animation-delay: 4s;
+  font-size: 1.5rem;
+}
+.e4 {
+  left: 75%;
+  animation-duration: 14s;
+  animation-delay: 1s;
+  font-size: 1.3rem;
+}
+.e5 {
+  left: 85%;
+  animation-duration: 16s;
+  animation-delay: 5s;
+  font-size: 2rem;
+}
+.e6 {
+  left: 95%;
+  animation-duration: 13s;
+  animation-delay: 3s;
+  font-size: 1.1rem;
+}
+
+@keyframes plutire {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* ========================================= */
+/* --- Designul panoului central --- */
+/* ========================================= */
+.continut-principal {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  padding: 40px 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  text-align: center;
+  max-width: 500px;
+  width: 90%;
+  z-index: 10;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.antet h1 {
+  font-family: 'Pinyon Script', cursive;
+  font-size: 3.5rem;
+  color: #c5a059;
+  margin-bottom: 5px;
+  margin-top: 0;
+  font-weight: normal; /* Fonturile de stilou arată cel mai bine fără bold */
+}
+
+.antet p {
+  font-style: italic;
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+  color: #7b7167;
+}
+
+.sectiune-incarcare {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  align-items: center;
+}
+
+.input-ascuns {
+  display: none;
+}
+
+.buton-selectie {
+  background-color: #ffffff;
+  border: 1px solid #c5a059;
+  color: #c5a059;
+  padding: 12px 25px;
+  border-radius: 30px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 80%;
+  box-sizing: border-box;
+}
+
+.buton-selectie:hover {
+  background-color: #fcf9f2;
+  box-shadow: 0 4px 15px rgba(197, 160, 89, 0.15);
+}
+
+.buton-incarcare {
+  background: linear-gradient(135deg, #d4af37, #c5a059);
+  border: none;
+  color: white;
+  padding: 14px 30px;
+  border-radius: 30px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  width: 80%;
+  font-weight: bold;
+  box-sizing: border-box;
+}
+
+.buton-incarcare:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(197, 160, 89, 0.3);
+}
+
+.text-fisiere-alese {
+  font-size: 0.9rem;
+  color: #619b78;
+  margin: 0;
+  font-weight: bold;
+}
+
+.separator {
+  height: 1px;
+  background: linear-gradient(to right, transparent, #e2d5c3, transparent);
+  margin: 30px 0;
+}
+
+.sectiune-galerie h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  color: #4a4036;
+  margin-bottom: 20px;
+}
+
+.mesaj-gol {
+  color: #999;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* ========================================= */
+/* --- Semnătura (Subsolul) --- */
+/* ========================================= */
+.subsol-aplicatie {
+  margin-top: 40px;
+  text-align: center;
+}
+
+.subsol-aplicatie p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #a89a84; /* Un auriu estompat/pământiu */
+  font-style: italic;
+  font-family: 'Playfair Display', serif; /* Menținem eleganța */
+  letter-spacing: 0.5px;
+}
+/* ========================================= */
+/* --- Stiluri pentru mesaj, nume și dată --- */
+/* ========================================= */
+.mesaj-bun-venit {
+  font-style: italic;
+  font-size: 1.1rem;
+  color: #7b7167;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.detalii-mirilor {
+  margin-bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.nume-evidentiat {
+  font-family: 'Pinyon Script', cursive;
+  font-size: 3.8rem; /* Mult mai mare, fonturile caligrafice necesită spațiu */
+  color: #c5a059; /* Auriu rafinat */
+  font-weight: normal; /* Am scos bold-ul pentru ca liniile să rămână fine și delicate */
+  margin: 10px 0;
+  line-height: 1.1;
+}
+
+.data-eveniment {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.9rem;
+  color: #a89a84;
+  text-transform: uppercase;
+  letter-spacing: 2px; /* Spațiere elegantă între litere */
+  margin: 0;
+  font-weight: bold;
+}
+
+/* ========================================= */
+/* --- Galeria Foto/Video Stil Luxury --- */
+/* ========================================= */
+
+.sectiune-galerie {
+  margin-top: 40px;
+  padding: 10px;
+}
+
+.sectiune-galerie h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  color: #7b7167;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+  position: relative;
+  display: inline-block;
+}
+
+/* Adăugăm o linie fină aurie sub titlul galeriei */
+.sectiune-galerie h2::after {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 1px;
+  background-color: #c5a059;
+  margin: 8px auto 0 auto;
+}
+
+.galerie-media {
+  display: grid;
+  grid-template-columns: repeat(
+    2,
+    1fr
+  ); /* Pune exact 2 poze pe rând pe telefon */
+  gap: 15px; /* Spațiu elegant între poze */
+  margin-top: 15px;
+  max-height: 450px; /* Limitează înălțimea maximă a galeriei */
+  overflow-y: auto; /* Permite scroll în interiorul galeriei dacă sunt multe imagini, fără să strice restul paginii */
+  padding-right: 5px;
+}
+
+/* Personalizăm scrollbar-ul ca să fie discret și auriu/fin */
+.galerie-media::-webkit-scrollbar {
+  width: 4px;
+}
+.galerie-media::-webkit-scrollbar-track {
+  background: rgba(245, 241, 235, 0.5);
+}
+.galerie-media::-webkit-scrollbar-thumb {
+  background: #c5a059;
+  border-radius: 10px;
+}
+
+.element-galerie {
+  position: relative;
+  border-radius: 15px; /* Colțuri elegant rotunjite */
+  overflow: hidden;
+  aspect-ratio: 1 / 1; /* Forțează poza să fie un pătrat perfect */
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.05); /* Umbră foarte fină și modernă */
+  border: 1px solid rgba(197, 160, 89, 0.15); /* Margini discrete aurii */
+  background: #fdfbf7;
+}
+
+.media-confectie {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Poza umple pătratul perfect fără să se lățească sau să se distorsioneze */
+  display: block;
+  transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+/* Efect discret la atingere sau trecere cu mouse-ul */
+.element-galerie:hover .media-confectie {
+  transform: scale(1.06);
+}
+
+/* ========================================= */
+/* --- Fereastra Modală (Lightbox Zoom) ---- */
+/* ========================================= */
+
+.modal-zoom {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(18, 16, 13, 0.85); /* Fundal închis de lux */
+  backdrop-filter: blur(12px); /* Efect superb de sticlă mată în spate */
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999; /* Se asigură că stă peste absolut orice */
+  animation: fadeIn 0.3s ease;
+}
+
+.continut-modal {
+  max-width: 90%;
+  max-height: 80%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(197, 160, 89, 0.3); /* Margine subțire aurie */
+  animation: scaleIn 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.media-zoomata {
+  max-width: 100%;
+  max-height: 80vh;
+  object-fit: contain; /* Păstrează proporțiile originale ale imaginii */
+  display: block;
+}
+
+.buton-inchidere-modal {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-size: 1.5rem;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.2s ease;
+}
+
+.buton-inchidere-modal:hover {
+  background: #c5a059; /* Devine auriu la atingere */
+  color: #000000;
+  transform: rotate(90deg);
+}
+
+/* Animații fluide */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
