@@ -141,7 +141,7 @@ function App() {
         </div>
         <div className="continut-principal">
           <header className="antet">
-            <h1>Captured</h1>
+            {/*<h1>Captured</h1> */}
             <p>{eroare}</p>
           </header>
           <p style={{ textAlign: 'center', lineHeight: '1.6' }}>
@@ -170,7 +170,7 @@ function App() {
 
       <div className="continut-principal">
         <header className="antet">
-          <h1>Captured</h1>
+          {/*<h1>Captured</h1>*/}
           <p className="mesaj-bun-venit">
             Fii fotograful nostru secret! Surprinde magia și lasă-ne amintiri de
             neuitat de la evenimentul nostru.
