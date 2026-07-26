@@ -272,11 +272,23 @@ function App() {
       </div>
 
       {/* Lightbox cu Swipe la poze mărite */}
+      {/* Lightbox Optimizat pentru Mobil */}
       <Lightbox
         open={indexImagineDeschisa >= 0}
         index={indexImagineDeschisa}
         close={() => setIndexImagineDeschisa(-1)}
-        slides={galerie.map((item) => ({ src: item.url }))}
+        slides={elementeLightbox}
+        plugins={[Video]}
+        animation={{ swipe: 250 }} // Animație mult mai scurtă și rapidă
+        carousel={{ 
+          preload: 1,
+          finite: galerie.length < 5 // Oprește bucla infinită dacă sunt puține poze
+        }}
+        render={{
+          // Dezactivăm butoanele de prev/next pe mobil ca să nu încarce interfața (se folosește doar swipe)
+          buttonPrev: () => null,
+          buttonNext: () => null,
+        }}
       />
     </div>
   );
