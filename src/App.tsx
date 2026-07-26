@@ -1,6 +1,15 @@
 import { useState, useEffect, type ChangeEvent } from 'react';
+import imageCompression from 'browser-image-compression';
 import { supabase } from './supabase';
 import './App.css';
+
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Navigation, Pagination } from 'swiper/modules';
+
+// Stilurile necesare pentru Swiper
+import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
 
 function App() {
   const [fisiereSelectate, setFisiereSelectate] = useState<File[]>([]);
@@ -61,7 +70,12 @@ function App() {
     }
 
     if (data) {
-      const fisiereCuUrl = data.map((fisier: any) => {
+      // Filtram fisierele de sistem/ascunse pentru a preveni căsuțele albe goale
+      const fisiereValide = data.filter(
+        (item: any) => !item.name.startsWith('.') && item.name !== '.emptyFolderPlaceholder'
+      );
+
+      const fisiereCuUrl = fisiereValide.map((fisier: any) => {
         const { data: urlData } = supabase.storage
           .from('amintiri')
           .getPublicUrl(`${folderBucket}/${fisier.name}`);
@@ -96,30 +110,51 @@ function App() {
 
     setSeIncarca(true);
 
-    for (let i = 0; i < fisiereSelectate.length; i++) {
-      const fisier = fisiereSelectate[i];
-      const numeUnic = `${Date.now()}-${Math.random()
-        .toString(36)
-        .substring(2, 9)}-${fisier.name}`;
+    try {
+      // Opțiuni de comprimare: micșorează fișierul la ~1MB fără pierdere vizibilă de calitate
+      const optiuniComprimare = {
+        maxSizeMB: 1,
+        maxWidthOrHeight: 2048,
+        useWebWorker: true,
+      };
 
-      // Salvează fișierele direct în folderul definit în baza de date
-      const { error } = await supabase.storage
-        .from('amintiri')
-        .upload(`${eveniment.folder_bucket}/${numeUnic}`, fisier);
+      // Comprimăm și trimitem toate fișierele simultan (în paralel)
+      const promisiuniIncarcare = fisiereSelectate.map(async (fisier) => {
+        let fisierDeIncarcat = fisier;
 
-      if (error) {
-        alert(
-          `A apărut o eroare la încărcarea fișierului ${fisier.name}: ${error.message}`
-        );
-        setSeIncarca(false);
-        return;
+        // Comprimăm doar pozele (videoclipurile rămân la fel)
+        if (fisier.type.startsWith('image/')) {
+          try {
+            fisierDeIncarcat = await imageCompression(fisier, optiuniComprimare);
+          } catch (e) {
+            console.error('A apărut o eroare la comprimare, se trimite originalul:', e);
+          }
+        }
+
+        const numeUnic = `${Date.now()}-${Math.random()
+          .toString(36)
+          .substring(2, 9)}-${fisier.name}`;
+
+        return supabase.storage
+          .from('amintiri')
+          .upload(`${eveniment.folder_bucket}/${numeUnic}`, fisierDeIncarcat);
+      });
+
+      const rezultate = await Promise.all(promisiuniIncarcare);
+      const eroareAparuta = rezultate.find((res) => res.error);
+
+      if (eroareAparuta && eroareAparuta.error) {
+        alert(`A apărut o eroare la încărcare: ${eroareAparuta.error.message}`);
+      } else {
+        alert('Amintirile tale au fost încărcate cu succes! ✨');
       }
+    } catch (err) {
+      alert('A apărut o eroare la încărcare. Te rugăm să încerci din nou.');
+    } finally {
+      setFisiereSelectate([]);
+      setSeIncarca(false);
+      incarcaGaleria(eveniment.folder_bucket);
     }
-
-    alert('Amintirile tale au fost încărcate cu succes! ✨');
-    setFisiereSelectate([]);
-    setSeIncarca(false);
-    incarcaGaleria(eveniment.folder_bucket);
   };
 
   // Ecran de încărcare inițială
@@ -141,7 +176,6 @@ function App() {
         </div>
         <div className="continut-principal">
           <header className="antet">
-            {/*<h1>Captured</h1> */}
             <p>{eroare}</p>
           </header>
           <p style={{ textAlign: 'center', lineHeight: '1.6' }}>
@@ -170,7 +204,6 @@ function App() {
 
       <div className="continut-principal">
         <header className="antet">
-          {/*<h1>Captured</h1>*/}
           <p className="mesaj-bun-venit">
             Fii fotograful nostru secret! Surprinde magia și lasă-ne amintiri de
             neuitat de la evenimentul nostru.
@@ -217,38 +250,69 @@ function App() {
 
           <div className="separator"></div>
 
-          <section className="sectiune-galerie">
-            <h2>Amintiri adăugate</h2>
-            <div className="grid-galerie">
-              {galerie.length === 0 ? (
-                <p className="mesaj-gol">
-                  Încă nu a fost adăugată nicio amintire.
-                  <br />
-                  Fii tu primul!
-                </p>
-              ) : (
-                <div className="galerie-media">
-                  {galerie.map((item, index) => (
+          {/* Secțiunea Galerie cu Swiper Carousel */}
+          <section className="sectiune-galerie" style={{ width: '100%', padding: '20px 0' }}>
+            <h2 style={{ textAlign: 'center', marginBottom: '20px', color: '#4a4a4a' }}>
+              Amintiri adăugate ✨
+            </h2>
+
+            {galerie.length === 0 ? (
+              <p className="mesaj-gol" style={{ textAlign: 'center', color: '#888' }}>
+                Încă nu a fost adăugată nicio amintire.
+                <br />
+                Fii tu primul! 📸
+              </p>
+            ) : (
+              <Swiper
+                modules={[Navigation, Pagination]}
+                spaceBetween={15}
+                slidesPerView={1.2}
+                centeredSlides={true}
+                loop={galerie.length > 2}
+                pagination={{ clickable: true }}
+                navigation={true}
+                style={{ paddingBottom: '40px' }}
+              >
+                {galerie.map((item, index) => (
+                  <SwiperSlide key={index}>
                     <div
-                      key={index}
                       className="element-galerie"
                       onClick={() => setMediaSelectat(item)}
-                      style={{ cursor: 'pointer' }}
+                      style={{
+                        cursor: 'pointer',
+                        borderRadius: '16px',
+                        overflow: 'hidden',
+                        boxShadow: '0 4px 15px rgba(0,0,0,0.1)',
+                        background: '#fff',
+                        height: '350px',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                      }}
                     >
                       {item.tip === 'video' ? (
-                        <video src={item.url} className="media-confectie" />
+                        <video
+                          src={item.url}
+                          className="media-confectie"
+                          controls
+                          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                        />
                       ) : (
                         <img
                           src={item.url}
                           alt="Amintire"
                           className="media-confectie"
+                          onError={(e) => {
+                            e.currentTarget.style.display = 'none';
+                          }}
+                          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                         />
                       )}
                     </div>
-                  ))}
-                </div>
-              )}
-            </div>
+                  </SwiperSlide>
+                ))}
+              </Swiper>
+            )}
           </section>
         </main>
 
