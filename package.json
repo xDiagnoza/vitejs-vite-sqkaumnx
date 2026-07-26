@@ -14,7 +14,8 @@
     "browser-image-compression": "^2.0.2",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
-    "swiper": "^14.0.6"
+    "swiper": "^14.0.6",
+    "yet-another-react-lightbox": "^3.32.1"
   },
   "devDependencies": {
     "@types/node": "^24.13.3",
