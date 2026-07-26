@@ -11,20 +11,20 @@ body {
 
 .container-aplicatie {
   min-height: 100vh;
-  width: 100vw;
+  width: 100%;
   position: relative;
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start; /* Permite derularea naturală pe mobil */
+  padding: 20px 10px;
   box-sizing: border-box;
-  overflow: hidden; /* Ascunde florile când ies de pe ecran */
 }
 
 /* ========================================= */
 /* --- Animații pentru fundal (Flori/Stele) --- */
 /* ========================================= */
 .decoratiuni-fundal {
-  position: absolute;
+  position: fixed; /* Rămân fixe pe fundal când derulezi */
   top: 0;
   left: 0;
   width: 100%;
@@ -41,91 +41,47 @@ body {
   opacity: 0.7;
 }
 
-/* Poziționare și viteză individuală pentru fiecare element */
-.e1 {
-  left: 10%;
-  animation-duration: 12s;
-  animation-delay: 0s;
-  font-size: 1.2rem;
-}
-.e2 {
-  left: 25%;
-  animation-duration: 15s;
-  animation-delay: 2s;
-  font-size: 1.8rem;
-}
-.e3 {
-  left: 50%;
-  animation-duration: 18s;
-  animation-delay: 4s;
-  font-size: 1.5rem;
-}
-.e4 {
-  left: 75%;
-  animation-duration: 14s;
-  animation-delay: 1s;
-  font-size: 1.3rem;
-}
-.e5 {
-  left: 85%;
-  animation-duration: 16s;
-  animation-delay: 5s;
-  font-size: 2rem;
-}
-.e6 {
-  left: 95%;
-  animation-duration: 13s;
-  animation-delay: 3s;
-  font-size: 1.1rem;
-}
+.e1 { left: 10%; animation-duration: 12s; animation-delay: 0s; font-size: 1.2rem; }
+.e2 { left: 25%; animation-duration: 15s; animation-delay: 2s; font-size: 1.8rem; }
+.e3 { left: 50%; animation-duration: 18s; animation-delay: 4s; font-size: 1.5rem; }
+.e4 { left: 75%; animation-duration: 14s; animation-delay: 1s; font-size: 1.3rem; }
+.e5 { left: 85%; animation-duration: 16s; animation-delay: 5s; font-size: 2rem; }
+.e6 { left: 95%; animation-duration: 13s; animation-delay: 3s; font-size: 1.1rem; }
 
 @keyframes plutire {
-  0% {
-    transform: translateY(0) rotate(0deg);
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(-110vh) rotate(360deg);
-    opacity: 0;
-  }
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
 }
 
 /* ========================================= */
 /* --- Designul panoului central --- */
 /* ========================================= */
 .continut-principal {
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(10px);
-  padding: 40px 30px;
+  padding: 30px 20px;
   border-radius: 20px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
   text-align: center;
-  max-width: 500px;
-  width: 90%;
+  max-width: 480px;
+  width: 100%;
   z-index: 10;
   border: 1px solid rgba(212, 175, 55, 0.2);
-}
-
-.antet h1 {
-  font-family: 'Pinyon Script', cursive;
-  font-size: 3.5rem;
-  color: #c5a059;
-  margin-bottom: 5px;
-  margin-top: 0;
-  font-weight: normal; /* Fonturile de stilou arată cel mai bine fără bold */
+  box-sizing: border-box;
+  margin: auto;
 }
 
 .antet p {
   font-style: italic;
   font-size: 1.1rem;
-  margin-bottom: 30px;
+  margin-bottom: 25px;
   color: #7b7167;
 }
 
 .sectiune-incarcare {
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 12px;
   align-items: center;
 }
 
@@ -137,12 +93,12 @@ body {
   background-color: #ffffff;
   border: 1px solid #c5a059;
   color: #c5a059;
-  padding: 12px 25px;
+  padding: 12px 20px;
   border-radius: 30px;
   font-size: 1rem;
   cursor: pointer;
   transition: all 0.3s ease;
-  width: 80%;
+  width: 90%;
   box-sizing: border-box;
 }
 
@@ -155,12 +111,12 @@ body {
   background: linear-gradient(135deg, #d4af37, #c5a059);
   border: none;
   color: white;
-  padding: 14px 30px;
+  padding: 14px 25px;
   border-radius: 30px;
   font-size: 1.1rem;
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
-  width: 80%;
+  width: 90%;
   font-weight: bold;
   box-sizing: border-box;
 }
@@ -180,14 +136,7 @@ body {
 .separator {
   height: 1px;
   background: linear-gradient(to right, transparent, #e2d5c3, transparent);
-  margin: 30px 0;
-}
-
-.sectiune-galerie h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.8rem;
-  color: #4a4036;
-  margin-bottom: 20px;
+  margin: 25px 0;
 }
 
 .mesaj-gol {
@@ -196,35 +145,30 @@ body {
   line-height: 1.5;
 }
 
-/* ========================================= */
-/* --- Semnătura (Subsolul) --- */
-/* ========================================= */
 .subsol-aplicatie {
-  margin-top: 40px;
+  margin-top: 30px;
   text-align: center;
 }
 
 .subsol-aplicatie p {
   margin: 0;
   font-size: 0.95rem;
-  color: #a89a84; /* Un auriu estompat/pământiu */
+  color: #a89a84;
   font-style: italic;
-  font-family: 'Playfair Display', serif; /* Menținem eleganța */
+  font-family: 'Playfair Display', serif;
   letter-spacing: 0.5px;
 }
-/* ========================================= */
-/* --- Stiluri pentru mesaj, nume și dată --- */
-/* ========================================= */
+
 .mesaj-bun-venit {
   font-style: italic;
-  font-size: 1.1rem;
+  font-size: 1rem;
   color: #7b7167;
-  line-height: 1.6;
+  line-height: 1.5;
   margin-bottom: 15px;
 }
 
 .detalii-mirilor {
-  margin-bottom: 30px;
+  margin-bottom: 20px;
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -232,43 +176,42 @@ body {
 
 .nume-evidentiat {
   font-family: 'Pinyon Script', cursive;
-  font-size: 3.8rem; /* Mult mai mare, fonturile caligrafice necesită spațiu */
-  color: #c5a059; /* Auriu rafinat */
-  font-weight: normal; /* Am scos bold-ul pentru ca liniile să rămână fine și delicate */
-  margin: 10px 0;
+  font-size: 3.2rem;
+  color: #c5a059;
+  font-weight: normal;
+  margin: 5px 0;
   line-height: 1.1;
 }
 
 .data-eveniment {
   font-family: 'Lato', sans-serif;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   color: #a89a84;
   text-transform: uppercase;
-  letter-spacing: 2px; /* Spațiere elegantă între litere */
+  letter-spacing: 2px;
   margin: 0;
   font-weight: bold;
 }
 
 /* ========================================= */
-/* --- Galeria Foto/Video Stil Luxury --- */
+/* --- Galeria Foto/Video Corectată --- */
 /* ========================================= */
 
 .sectiune-galerie {
-  margin-top: 40px;
-  padding: 10px;
+  margin-top: 20px;
+  width: 100%;
 }
 
 .sectiune-galerie h2 {
   font-family: 'Playfair Display', serif;
   font-size: 1.4rem;
   color: #7b7167;
-  margin-bottom: 20px;
+  margin-bottom: 15px;
   letter-spacing: 1px;
   position: relative;
   display: inline-block;
 }
 
-/* Adăugăm o linie fină aurie sub titlul galeriei */
 .sectiune-galerie h2::after {
   content: '';
   display: block;
@@ -278,52 +221,38 @@ body {
   margin: 8px auto 0 auto;
 }
 
+/* Grilă stabilă pe 2 coloane fără suprapuneri */
 .galerie-media {
   display: grid;
-  grid-template-columns: repeat(
-    2,
-    1fr
-  ); /* Pune exact 2 poze pe rând pe telefon */
-  gap: 15px; /* Spațiu elegant între poze */
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
   margin-top: 15px;
-  max-height: 450px; /* Limitează înălțimea maximă a galeriei */
-  overflow-y: auto; /* Permite scroll în interiorul galeriei dacă sunt multe imagini, fără să strice restul paginii */
-  padding-right: 5px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
-/* Personalizăm scrollbar-ul ca să fie discret și auriu/fin */
-.galerie-media::-webkit-scrollbar {
-  width: 4px;
-}
-.galerie-media::-webkit-scrollbar-track {
-  background: rgba(245, 241, 235, 0.5);
-}
-.galerie-media::-webkit-scrollbar-thumb {
-  background: #c5a059;
-  border-radius: 10px;
-}
-
+/* Pătrat perfect pentru fiecare poză */
 .element-galerie {
   position: relative;
-  border-radius: 15px; /* Colțuri elegant rotunjite */
+  width: 100%;
+  aspect-ratio: 1 / 1; /* Forțează poza la pătrat fără suprapunere */
+  border-radius: 12px;
   overflow: hidden;
-  aspect-ratio: 1 / 1; /* Forțează poza să fie un pătrat perfect */
-  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.05); /* Umbră foarte fină și modernă */
-  border: 1px solid rgba(197, 160, 89, 0.15); /* Margini discrete aurii */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(197, 160, 89, 0.2);
   background: #fdfbf7;
 }
 
 .media-confectie {
   width: 100%;
   height: 100%;
-  object-fit: cover; /* Poza umple pătratul perfect fără să se lățească sau să se distorsioneze */
+  object-fit: cover;
   display: block;
-  transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  transition: transform 0.3s ease;
 }
 
-/* Efect discret la atingere sau trecere cu mouse-ul */
 .element-galerie:hover .media-confectie {
-  transform: scale(1.06);
+  transform: scale(1.05);
 }
 
 /* ========================================= */
@@ -336,33 +265,33 @@ body {
   left: 0;
   width: 100vw;
   height: 100vh;
-  background-color: rgba(18, 16, 13, 0.85); /* Fundal închis de lux */
-  backdrop-filter: blur(12px); /* Efect superb de sticlă mată în spate */
+  background-color: rgba(18, 16, 13, 0.88);
+  backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 9999; /* Se asigură că stă peste absolut orice */
+  z-index: 9999;
   animation: fadeIn 0.3s ease;
 }
 
 .continut-modal {
   max-width: 90%;
-  max-height: 80%;
+  max-height: 80vh;
   display: flex;
   justify-content: center;
   align-items: center;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
   border-radius: 16px;
   overflow: hidden;
-  border: 1px solid rgba(197, 160, 89, 0.3); /* Margine subțire aurie */
+  border: 1px solid rgba(197, 160, 89, 0.3);
   animation: scaleIn 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
 }
 
 .media-zoomata {
   max-width: 100%;
   max-height: 80vh;
-  object-fit: contain; /* Păstrează proporțiile originale ale imaginii */
+  object-fit: contain;
   display: block;
 }
 
@@ -370,12 +299,12 @@ body {
   position: absolute;
   top: 25px;
   right: 25px;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
   color: #ffffff;
   font-size: 1.5rem;
-  width: 45px;
-  height: 45px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   cursor: pointer;
   display: flex;
@@ -385,28 +314,17 @@ body {
 }
 
 .buton-inchidere-modal:hover {
-  background: #c5a059; /* Devine auriu la atingere */
+  background: #c5a059;
   color: #000000;
   transform: rotate(90deg);
 }
 
-/* Animații fluide */
 @keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @keyframes scaleIn {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
 }
