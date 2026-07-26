@@ -3,18 +3,14 @@ import imageCompression from 'browser-image-compression';
 import { supabase } from './supabase';
 import './App.css';
 
-// Importăm Lightbox pentru swipe în mod fullscreen
-import Lightbox from 'yet-another-react-lightbox';
-import 'yet-another-react-lightbox/styles.css';
-
 function App() {
   const [fisiereSelectate, setFisiereSelectate] = useState<File[]>([]);
   const [galerie, setGalerie] = useState<any[]>([]);
   const [seIncarca, setSeIncarca] = useState(false);
   const [incarcareEveniment, setIncarcareEveniment] = useState(true);
 
-  // Indexul pozei deschise în Lightbox (-1 înseamnă că e închis)
-  const [indexImagineDeschisa, setIndexImagineDeschisa] = useState<number>(-1);
+  // Stare pentru imaginea/video-ul mărit
+  const [mediaSelectat, setMediaSelectat] = useState<any | null>(null);
 
   // Datele evenimentului venite din baza de date
   const [eveniment, setEveniment] = useState<any | null>(null);
@@ -63,7 +59,7 @@ function App() {
     }
 
     if (data) {
-      // Filtrare imagini de sistem/corupte
+      // Filtram fisierele de sistem/ascunse pentru a preveni căsuțele albe goale
       const fisiereValide = data.filter(
         (item: any) => !item.name.startsWith('.') && item.name !== '.emptyFolderPlaceholder'
       );
@@ -72,6 +68,7 @@ function App() {
         const { data: urlData } = supabase.storage
           .from('amintiri')
           .getPublicUrl(`${folderBucket}/${fisier.name}`);
+
         return {
           nume: fisier.name,
           url: urlData.publicUrl,
@@ -104,12 +101,14 @@ function App() {
     setSeIncarca(true);
 
     try {
+      // Optiuni de comprimare: reducem pozele la ~1MB pentru upload fulger
       const optiuniComprimare = {
         maxSizeMB: 1,
         maxWidthOrHeight: 2048,
         useWebWorker: true,
       };
 
+      // Incarcare simultana (in paralel)
       const promisiuniIncarcare = fisiereSelectate.map(async (fisier) => {
         let fisierDeIncarcat = fisier;
 
@@ -117,7 +116,7 @@ function App() {
           try {
             fisierDeIncarcat = await imageCompression(fisier, optiuniComprimare);
           } catch (e) {
-            console.error('Eroare comprimare:', e);
+            console.error('A apărut o eroare la comprimare, se trimite originalul:', e);
           }
         }
 
@@ -139,7 +138,7 @@ function App() {
         alert('Amintirile tale au fost încărcate cu succes! ✨');
       }
     } catch (err) {
-      alert('A apărut o eroare la încărcare.');
+      alert('A apărut o eroare la încărcare. Te rugăm să încerci din nou.');
     } finally {
       setFisiereSelectate([]);
       setSeIncarca(false);
@@ -158,13 +157,17 @@ function App() {
           <span className="element e1">🌸</span>
           <span className="element e2">✨</span>
           <span className="element e3">🤍</span>
+          <span className="element e4">🌸</span>
+          <span className="element e5">✨</span>
+          <span className="element e6">🤍</span>
         </div>
         <div className="continut-principal">
           <header className="antet">
             <p>{eroare}</p>
           </header>
           <p style={{ textAlign: 'center', lineHeight: '1.6' }}>
-            Te rugăm să scanezi codul QR de pe masă.
+            Te rugăm să scanezi codul QR de pe masă sau să folosești link-ul
+            complet primit de la organizatori.
           </p>
           <footer className="subsol-aplicatie">
             <p>by Event Memories</p>
@@ -180,6 +183,9 @@ function App() {
         <span className="element e1">🌸</span>
         <span className="element e2">✨</span>
         <span className="element e3">🤍</span>
+        <span className="element e4">🌸</span>
+        <span className="element e5">✨</span>
+        <span className="element e6">🤍</span>
       </div>
 
       <div className="continut-principal">
@@ -229,40 +235,41 @@ function App() {
 
           <div className="separator"></div>
 
-          {/* Galeria completă sub formă de Grilă */}
           <section className="sectiune-galerie">
             <h2>Amintiri adăugate</h2>
-            {galerie.length === 0 ? (
-              <p className="mesaj-gol">
-                Încă nu a fost adăugată nicio amintire.
-                <br />
-                Fii tu primul!
-              </p>
-            ) : (
-              <div className="galerie-media">
-                {galerie.map((item, index) => (
-                  <div
-                    key={index}
-                    className="element-galerie"
-                    onClick={() => setIndexImagineDeschisa(index)}
-                    style={{ cursor: 'pointer' }}
-                  >
-                    {item.tip === 'video' ? (
-                      <video src={item.url} className="media-confectie" />
-                    ) : (
-                      <img
-                        src={item.url}
-                        alt="Amintire"
-                        className="media-confectie"
-                        onError={(e) => {
-                          e.currentTarget.style.display = 'none';
-                        }}
-                      />
-                    )}
-                  </div>
-                ))}
-              </div>
-            )}
+            <div className="grid-galerie">
+              {galerie.length === 0 ? (
+                <p className="mesaj-gol">
+                  Încă nu a fost adăugată nicio amintire.
+                  <br />
+                  Fii tu primul!
+                </p>
+              ) : (
+                <div className="galerie-media">
+                  {galerie.map((item, index) => (
+                    <div
+                      key={index}
+                      className="element-galerie"
+                      onClick={() => setMediaSelectat(item)}
+                      style={{ cursor: 'pointer' }}
+                    >
+                      {item.tip === 'video' ? (
+                        <video src={item.url} className="media-confectie" />
+                      ) : (
+                        <img
+                          src={item.url}
+                          alt="Amintire"
+                          className="media-confectie"
+                          onError={(e) => {
+                            e.currentTarget.style.display = 'none';
+                          }}
+                        />
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
           </section>
         </main>
 
@@ -271,25 +278,33 @@ function App() {
         </footer>
       </div>
 
-      {/* Lightbox cu Swipe la poze mărite */}
-      {/* Lightbox Optimizat pentru Mobil */}
-      <Lightbox
-        open={indexImagineDeschisa >= 0}
-        index={indexImagineDeschisa}
-        close={() => setIndexImagineDeschisa(-1)}
-        slides={elementeLightbox}
-        plugins={[Video]}
-        animation={{ swipe: 250 }} // Animație mult mai scurtă și rapidă
-        carousel={{ 
-          preload: 1,
-          finite: galerie.length < 5 // Oprește bucla infinită dacă sunt puține poze
-        }}
-        render={{
-          // Dezactivăm butoanele de prev/next pe mobil ca să nu încarce interfața (se folosește doar swipe)
-          buttonPrev: () => null,
-          buttonNext: () => null,
-        }}
-      />
+      {/* Fereastra Modală (Lightbox simplu & rapid) */}
+      {mediaSelectat && (
+        <div className="modal-zoom" onClick={() => setMediaSelectat(null)}>
+          <button
+            className="buton-inchidere-modal"
+            onClick={() => setMediaSelectat(null)}
+          >
+            ✕
+          </button>
+          <div className="continut-modal" onClick={(e) => e.stopPropagation()}>
+            {mediaSelectat.tip === 'video' ? (
+              <video
+                src={mediaSelectat.url}
+                controls
+                autoPlay
+                className="media-zoomata"
+              />
+            ) : (
+              <img
+                src={mediaSelectat.url}
+                alt="Amintire completă"
+                className="media-zoomata"
+              />
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
