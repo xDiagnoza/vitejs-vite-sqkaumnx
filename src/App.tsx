@@ -51,7 +51,11 @@ function App() {
   }, []);
 
   const incarcaGaleria = async (folderBucket: string) => {
-    const { data, error } = await supabase.storage.from('amintiri').list(folderBucket);
+    // Cerem până la 1000 de fișiere, ordonate cu cele mai noi primele
+    const { data, error } = await supabase.storage.from('amintiri').list(folderBucket, {
+      limit: 1000,
+      sortBy: { column: 'created_at', order: 'desc' }
+    });
 
     if (error) {
       console.error('Eroare la încărcarea galeriei:', error);
