@@ -174,8 +174,19 @@ function App() {
             complet primit de la organizatori.
           </p>
           <footer className="subsol-aplicatie">
-            <p>by Event Memories</p>
-          </footer>
+          <p>by Event Memories</p>
+          <p style={{ fontSize: '0.85rem', marginTop: '6px', opacity: 0.85 }}>
+            contact:{' '}
+            <a
+              href="https://wa.me/40745228312?text=Buna%20ziua!%20Va%20contactez%20in%20legatura%20cu%20aplicatia%20pentru%20eveniment."
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: 'inherit', textDecoration: 'underline', cursor: 'pointer' }}
+            >
+              0745.228.312
+            </a>
+          </p>
+        </footer>
         </div>
       </div>
     );
